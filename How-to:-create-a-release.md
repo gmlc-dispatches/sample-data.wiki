@@ -36,9 +36,8 @@ python setup.py build sdist bdist_wheel
 
 # verify that the ~/.pypirc config file exists
 # and defines the "testpypi" and "realpypi" repository
-grep "\[testpypi\]" ~/.pypirc && grep "\[realpypi\]" ~/.pypirc
-twine upload --repository testpypi dist/*
-twine upload --repository realpypi dist/*
+grep "\[testpypi\]" ~/.pypirc && twine upload --repository testpypi dist/*
+grep "\[realpypi\]" ~/.pypirc && twine upload --repository realpypi dist/*
 
 conda deactivate && conda env remove -n "$build_env"
 popd
